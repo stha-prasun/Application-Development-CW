@@ -1,0 +1,17 @@
+.students-search {
+    width: 240px;
+}
+
+.students-pagination {
+    --bs-pagination-active-bg: #2f6fc4;
+    --bs-pagination-active-border-color: #2f6fc4;
+    --bs-pagination-color: #2f6fc4;
+}
+
+.students-edit-link {
+    color: #2f6fc4;
+}
+
+.students-delete-link {
+    color: #b4232f;
+}

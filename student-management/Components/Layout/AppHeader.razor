@@ -1,0 +1,42 @@
+<header class="bg-white border-bottom sticky-top">
+    <div class="container-fluid px-4 py-2 d-flex flex-wrap align-items-center gap-3">
+        <span class="dashboard-brand d-inline-flex rounded-3 p-2 text-white" title="Student Grade Management System">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5l10 4-10 4L2 9Z" />
+                <path d="M6 11v5c3 3 9 3 12 0v-5" />
+            </svg>
+        </span>
+        <ul class="dashboard-nav nav mx-auto">
+            <li class="nav-item">
+                <a class="@NavClass("dashboard")" href="/dashboard">Dashboard</a>
+            </li>
+            <li class="nav-item">
+                <a class="@NavClass("students")" href="/students">Students</a>
+            </li>
+            <li class="nav-item"><a class="nav-link px-2" href="#">Subjects</a></li>
+            <li class="nav-item"><a class="nav-link px-2" href="#">Marks</a></li>
+            <li class="nav-item"><a class="nav-link px-2" href="#">Records</a></li>
+            <li class="nav-item"><a class="nav-link px-2" href="#">Reports</a></li>
+            <li class="nav-item"><a class="nav-link px-2" href="#">Settings</a></li>
+        </ul>
+        <button type="button" class="btn btn-light rounded-circle p-2" title="Lock" aria-label="Lock">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+            </svg>
+        </button>
+        <a href="/" class="btn btn-light rounded-circle p-2" title="Logout" aria-label="Logout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9" />
+            </svg>
+        </a>
+        <span class="dashboard-user-avatar d-inline-flex flex-shrink-0 align-items-center justify-content-center rounded-circle fw-bold small">T</span>
+    </div>
+</header>
+
+@code {
+    [Parameter]
+    public string ActiveNav { get; set; } = string.Empty;
+
+    private string NavClass(string nav) => nav == ActiveNav ? "nav-link active px-2" : "nav-link px-2";
+}

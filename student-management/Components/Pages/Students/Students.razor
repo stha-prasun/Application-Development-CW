@@ -1,0 +1,180 @@
+@page "/students"
+@layout EmptyLayout
+
+<div class="dashboard-page students-page">
+    <AppHeader ActiveNav="students" />
+
+    <main class="container-fluid px-4 py-4" style="max-width:1280px">
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+            <h1 class="h2 fw-bold mb-0 me-2">Students</h1>
+            <a href="/student-form" class="btn btn-primary rounded-pill px-3 ms-auto">Add student</a>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-lg-3">
+                <div class="bg-white rounded-4 p-3 h-100">
+                    <div class="d-flex justify-content-between gap-2">
+                        <div>
+                            <div class="fw-semibold lh-sm">Total students</div>
+                            <div class="display-6 fw-bold">120</div>
+                        </div>
+                        <svg width="100" height="92" viewBox="0 0 100 92" aria-hidden="true">
+                            <circle cx="50" cy="46" r="17" fill="#2f6fc4" />
+                            <circle cx="20" cy="34" r="11" fill="#8ABEF2" />
+                            <circle cx="78" cy="28" r="13" fill="#8ABEF2" />
+                            <circle cx="30" cy="68" r="13" fill="#FFD45C" />
+                            <circle cx="72" cy="68" r="11" fill="#2f6fc4" />
+                            <circle cx="48" cy="14" r="9" fill="#FFD45C" />
+                            <circle cx="90" cy="52" r="7" fill="#F4866E" />
+                            <circle cx="10" cy="56" r="6" fill="#F4866E" />
+                            <circle cx="52" cy="82" r="7" fill="#8ABEF2" />
+                            <circle cx="28" cy="14" r="6" fill="#2f6fc4" />
+                        </svg>
+                    </div>
+                    <div class="small text-secondary mt-2">Across 12 subjects</div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <div class="bg-white rounded-4 p-3 h-100">
+                    <div class="d-flex justify-content-between gap-2">
+                        <div>
+                            <div class="fw-semibold lh-sm">Class average</div>
+                            <div class="display-6 fw-bold">68%</div>
+                        </div>
+                        <svg width="84" height="92" viewBox="0 0 84 92" aria-hidden="true">
+                            <path d="M20 8h44v24a22 22 0 0 1-44 0Z" fill="#2f6fc4" />
+                            <path d="M20 14H6c0 16 7 24 17 25M64 14h14c0 16-7 24-17 25" fill="none" stroke="#2f6fc4" stroke-width="6" />
+                            <path d="M38 52h8v18h-8Z" fill="#2B4174" />
+                            <path d="M24 70h36v14H24Z" fill="#2B4174" />
+                            <path d="M42 16l4 9 10 1-8 7 2 10-8-5-8 5 2-10-8-7 10-1Z" fill="#FFD45C" />
+                        </svg>
+                    </div>
+                    <div class="small text-secondary mt-2">Highest 96, lowest 22</div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="row g-0 h-100">
+                    <div class="dashboard-summary-tile dashboard-summary-well col-4 d-flex flex-column justify-content-between p-3 rounded-start-4">
+                        <div class="display-6 fw-bold">112</div>
+                        <div class="lh-sm">
+                            <div class="fw-semibold">Active</div>
+                            <div class="small">Currently studying</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-summary-tile dashboard-summary-passing col-4 d-flex flex-column justify-content-between p-3">
+                        <div class="display-6 fw-bold">8</div>
+                        <div class="lh-sm">
+                            <div class="fw-semibold">Inactive</div>
+                            <div class="small">Deactivated records</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-summary-tile dashboard-summary-support col-4 d-flex flex-column justify-content-between p-3 rounded-end-4">
+                        <div class="display-6 fw-bold">18</div>
+                        <div class="lh-sm">
+                            <div class="fw-semibold">Need support</div>
+                            <div class="small">15% · grade F</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h2 class="h4 fw-bold mb-0">All students</h2>
+            <div class="d-flex flex-wrap gap-2">
+                <input type="search" class="students-search form-control rounded-pill border-0" placeholder="Search by name or ID" aria-label="Search by name or ID" />
+                <select class="form-select rounded-pill border-0" style="width:auto" aria-label="Programme">
+                    <option>All programmes</option>
+                    <option>BSc Computing</option>
+                </select>
+                <select class="form-select rounded-pill border-0" style="width:auto" aria-label="Status">
+                    <option>Active students</option>
+                    <option>Inactive students</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-4 p-3 mb-3">
+            <div class="table-responsive">
+                <table class="dashboard-table table table-borderless align-middle mb-0">
+                    <thead>
+                        <tr class="small text-secondary">
+                            <th>Full name</th>
+                            <th>Student ID</th>
+                            <th>Programme</th>
+                            <th>Average mark</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var student in StudentRows)
+                        {
+                            <tr style="--bs-table-bg:@student.RowBackground">
+                                <td class="rounded-start-3">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="dashboard-student-avatar d-inline-flex flex-shrink-0 align-items-center justify-content-center rounded-circle fw-bold small">@student.Initial</span>
+                                        <span class="fw-semibold text-nowrap">@student.Name</span>
+                                    </div>
+                                </td>
+                                <td>@student.StudentId</td>
+                                <td>@student.Programme</td>
+                                <td>
+                                    <div class="dashboard-mark-track bg-white rounded-2 position-relative">
+                                        <div class="rounded-2 h-100" style="width:@(student.Average)%;background:@student.BarColor"></div>
+                                        <span class="position-absolute top-50 start-50 translate-middle fw-bold">@(student.Average)%</span>
+                                    </div>
+                                </td>
+                                <td>@student.Status</td>
+                                <td class="text-nowrap rounded-end-3">
+                                    <a href="/student-form" class="students-edit-link me-3">Edit</a>
+                                    <a href="#" class="link-secondary me-3">Deactivate</a>
+                                    <a href="#" class="students-delete-link">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="text-secondary">Showing 1–8 of 120</span>
+            <ul class="students-pagination pagination mb-0">
+                <li class="page-item">
+                    <a class="page-link" href="#" aria-label="Previous">‹</a>
+                </li>
+                <li class="page-item active">
+                    <a class="page-link" href="#">1</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">2</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">3</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#" aria-label="Next">›</a>
+                </li>
+            </ul>
+        </div>
+    </main>
+</div>
+
+@code {
+    private sealed record Student(string Initial, string Name, string StudentId, string Programme, int Average, string BarColor, string Status, string RowBackground);
+
+    private static readonly Student[] StudentRows =
+    [
+        new("A", "Student A", "ST001", "BSc Computing", 23, "#F4866E", "Active", "#fdeae6"),
+        new("B", "Student B", "ST002", "BSc Computing", 53, "#FFD45C", "Active", "#fff6da"),
+        new("C", "Student C", "ST003", "BSc Computing", 82, "#8ABEF2", "Active", "#e3eefc"),
+        new("D", "Student D", "ST004", "BSc Computing", 35, "#F4866E", "Active", "#fdeae6"),
+        new("E", "Student E", "ST005", "BSc Computing", 74, "#8ABEF2", "Active", "#e3eefc"),
+        new("F", "Student F", "ST006", "BSc Computing", 61, "#FFD45C", "Active", "#fff6da"),
+        new("G", "Student G", "ST007", "BSc Computing", 90, "#8ABEF2", "Active", "#e3eefc"),
+        new("H", "Student H", "ST008", "BSc Computing", 47, "#FFD45C", "Active", "#fff6da")
+    ];
+}
