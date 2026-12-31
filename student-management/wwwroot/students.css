@@ -15,3 +15,14 @@
 .students-delete-link {
     color: #b4232f;
 }
+
+.student-form-photo {
+    width: 140px;
+    height: 140px;
+    background-color: #cfe0f7;
+    color: #2B4174;
+}
+
+.student-subject-option {
+    cursor: pointer;
+}

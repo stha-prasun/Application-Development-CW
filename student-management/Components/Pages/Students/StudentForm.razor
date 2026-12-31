@@ -1,0 +1,125 @@
+@page "/student-form"
+@layout EmptyLayout
+
+<div class="dashboard-page students-page">
+    <AppHeader ActiveNav="students" />
+
+    <main class="container-fluid px-4 py-4" style="max-width:1280px">
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+            <h1 class="h2 fw-bold mb-0 me-2">Add / Edit Student</h1>
+            <a href="/students" class="btn btn-light bg-white rounded-pill px-3 ms-auto">Back to students</a>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h2 class="h4 fw-bold mb-0">Student details</h2>
+        </div>
+
+        <form class="row g-3 mb-4">
+            <div class="col-lg-3">
+                <div class="bg-white rounded-4 p-3 h-100 text-center">
+                    <div class="d-flex justify-content-center my-3">
+                        <span class="student-form-photo d-inline-flex flex-shrink-0 align-items-center justify-content-center rounded-circle fw-bold small">?</span>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-primary rounded-pill">Upload photo</button>
+                        <button type="button" class="btn btn-light rounded-pill">Remove photo</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="bg-white rounded-4 p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="id" class="form-label fw-semibold">Student ID</label>
+                            <input type="text" class="form-control py-2" id="id" placeholder="" />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="name" class="form-label fw-semibold">Full name</label>
+                            <input type="text" class="form-control py-2" id="name" placeholder="" />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label fw-semibold">Email</label>
+                            <input type="email" class="form-control py-2" id="email" placeholder="" />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label fw-semibold">Phone</label>
+                            <input type="tel" class="form-control py-2" id="phone" placeholder="" />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="dob" class="form-label fw-semibold">Date of birth</label>
+                            <input type="text" class="form-control py-2" id="dob" placeholder="DD / MM / YYYY" />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="programme" class="form-label fw-semibold">Programme</label>
+                            <select class="form-select py-2" id="programme">
+                                <option>Select programme</option>
+                                <option>BSc Computing</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="status" class="form-label fw-semibold">Status</label>
+                            <select class="form-select py-2" id="status">
+                                <option>Active</option>
+                                <option>Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <button type="button" class="btn btn-primary rounded-pill px-5">Save</button>
+                        <a href="/students" class="btn btn-light rounded-pill px-4">Cancel</a>
+                        <button type="button" class="btn btn-light rounded-pill px-4 ms-lg-auto">Deactivate</button>
+                        <button type="button" class="btn rounded-pill px-4" style="background:#F4866E;color:#2B4174">Delete</button>
+                    </div>
+                    <p class="text-secondary small mt-3 mb-0">Deactivate and Delete appear only when editing. Delete asks for confirmation.</p>
+                </div>
+            </div>
+        </form>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h2 class="h4 fw-bold mb-0">Enrolled subjects</h2>
+            <select class="form-select rounded-pill border-0" style="width:auto" aria-label="Semester">
+                <option>Semester 1</option>
+                <option>Semester 2</option>
+            </select>
+        </div>
+
+        <div class="bg-white rounded-4 p-3">
+            <div class="row g-3">
+                @foreach (var subject in Subjects)
+                {
+                    <div class="col-sm-6 col-lg-3">
+                        <label class="student-subject-option d-flex align-items-start gap-2 rounded-3 p-3 h-100 border" style="background:@(subject.Enrolled ? "#e3eefc" : "#fff")">
+                            <input class="form-check-input flex-shrink-0" type="checkbox" @bind="subject.Enrolled" />
+                            <span>
+                                <span class="fw-semibold d-block">@subject.Name</span>
+                                <span class="small text-secondary">@subject.Code · 3 credit hours</span>
+                            </span>
+                        </label>
+                    </div>
+                }
+            </div>
+            <button type="button" class="btn btn-primary rounded-pill px-4 mt-3">Save subjects</button>
+        </div>
+    </main>
+</div>
+
+@code {
+    private sealed class SubjectOption(string name, string code, bool enrolled)
+    {
+        public string Name { get; } = name;
+
+        public string Code { get; } = code;
+
+        public bool Enrolled { get; set; } = enrolled;
+    }
+
+    private readonly SubjectOption[] Subjects =
+    [
+        new("Programming", "CS101", true),
+        new("Database", "CS102", true),
+        new("Networking", "CS103", true),
+        new("Web Design", "CS104", false)
+    ];
+}
