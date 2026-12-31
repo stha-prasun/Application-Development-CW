@@ -1,0 +1,138 @@
+@page "/register"
+@layout EmptyLayout
+
+<div class="auth-page row g-0 min-vh-100 p-3">
+    <AuthIllustration />
+    <div class="col-md-5 d-flex align-items-center justify-content-center px-4 py-5">
+        <div class="w-100" style="max-width:420px">
+            <h1 class="h5 d-md-none text-center text-secondary">Student Grade Management System</h1>
+            <h2 class="display-5 fw-bold text-center mb-4">Register</h2>
+            <form @onsubmit:preventDefault>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label for="fullname" class="form-label fw-semibold">Full name</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-lg fs-6 border-end-0 py-3" id="fullname" @bind="FullName" />
+                            <span class="input-group-text bg-white text-secondary">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                                    <circle cx="12" cy="8" r="4" />
+                                    <path d="M4 21c1-10 15-10 16 0" />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="username" class="form-label fw-semibold">Username</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-lg fs-6 border-end-0 py-3" id="username" @bind="Username" />
+                            <span class="input-group-text bg-white text-secondary">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                                    <circle cx="12" cy="8" r="4" />
+                                    <path d="M4 21c1-10 15-10 16 0" />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="password" class="form-label fw-semibold">Password / PIN</label>
+                        <div class="input-group">
+                            <input type="@(ShowPassword ? "text" : "password")" class="form-control form-control-lg fs-6 border-end-0 py-3" id="password" @bind="Password" @bind:event="oninput" />
+                            <button type="button" class="input-group-text bg-white text-secondary auth-eye-btn" title="@(ShowPassword ? "Hide password" : "Show password")" aria-label="@(ShowPassword ? "Hide password" : "Show password")" @onclick="() => ShowPassword = !ShowPassword">
+                                @if (ShowPassword)
+                                {
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                        <path d="M3 3l18 18" />
+                                    </svg>
+                                }
+                                else
+                                {
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                }
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="confirm" class="form-label fw-semibold">Confirm password / PIN</label>
+                        <div class="input-group">
+                            <input type="@(ShowConfirmPassword ? "text" : "password")" class="form-control form-control-lg fs-6 border-end-0 py-3" id="confirm" @bind="ConfirmPassword" @bind:event="oninput" />
+                            <button type="button" class="input-group-text bg-white text-secondary auth-eye-btn" title="@(ShowConfirmPassword ? "Hide password" : "Show password")" aria-label="@(ShowConfirmPassword ? "Hide password" : "Show password")" @onclick="() => ShowConfirmPassword = !ShowConfirmPassword">
+                                @if (ShowConfirmPassword)
+                                {
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                        <path d="M3 3l18 18" />
+                                    </svg>
+                                }
+                                else
+                                {
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                }
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label for="question" class="form-label fw-semibold">Security question</label>
+                        <div class="input-group">
+                            <select class="form-select form-select-lg fs-6 border-end-0 py-3" id="question" @bind="SecurityQuestion">
+                                <option value="" selected>Select a question</option>
+                                <option value="first-school">What was the name of your first school?</option>
+                                <option value="first-pet">What was the name of your first pet?</option>
+                                <option value="birth-city">In which city were you born?</option>
+                            </select>
+                            <span class="input-group-text bg-white text-secondary">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M9.5 9a2.5 2.5 0 1 1 4 2c-.8.6-1.5 1.2-1.5 2.2" />
+                                    <circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none" />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label for="answer" class="form-label fw-semibold">Security answer</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-lg fs-6 border-end-0 py-3" id="answer" @bind="SecurityAnswer" />
+                            <span class="input-group-text bg-white text-secondary">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6Z" />
+                                    <path d="M9 12l2 2 4-4" />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg w-100 py-3 fs-6 fw-semibold">Register</button>
+                    </div>
+                </div>
+            </form>
+            <p class="text-center text-secondary mt-4 mb-0">Already have an account? <a href="/" class="link-dark fw-semibold">Login</a></p>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string? FullName { get; set; }
+
+    private string? Username { get; set; }
+
+    private string? Password { get; set; }
+
+    private string? ConfirmPassword { get; set; }
+
+    private bool ShowPassword { get; set; }
+
+    private bool ShowConfirmPassword { get; set; }
+
+    private string SecurityQuestion { get; set; } = "";
+
+    private string? SecurityAnswer { get; set; }
+}
