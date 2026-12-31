@@ -1,0 +1,63 @@
+@page "/register"
+@layout EmptyLayout
+
+<div class="row g-0 min-vh-100" style="--bs-link-color-rgb:31,78,140;--bs-link-hover-color-rgb:22,58,105">
+    <AuthBrandPanel />
+    <div class="col-md-7 d-flex align-items-center justify-content-center p-4">
+        <div class="w-100" style="max-width:560px">
+            <h2 class="mb-3 text-uppercase" style="color:#163A69">Register</h2>
+
+            <form @onsubmit:preventDefault>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label for="fullname" class="form-label">Full name</label>
+                        <input type="text" class="form-control rounded-2 py-2" id="fullname" @bind="FullName" />
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" class="form-control rounded-2 py-2" id="username" @bind="Username" />
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="password" class="form-label">Password / PIN</label>
+                        <input type="password" class="form-control rounded-2 py-2" id="password" @bind="Password" />
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="confirm" class="form-label">Confirm password / PIN</label>
+                        <input type="password" class="form-control rounded-2 py-2" id="confirm" @bind="ConfirmPassword" />
+                    </div>
+                    <div class="col-12">
+                        <label for="question" class="form-label">Security question</label>
+                        <select class="form-select rounded-2 py-2" id="question" @bind="SecurityQuestion">
+                            <option value="" selected>Select a question</option>
+                            <option value="first-school">What was the name of your first school?</option>
+                            <option value="first-pet">What was the name of your first pet?</option>
+                            <option value="birth-city">In which city were you born?</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label for="answer" class="form-label">Security answer</label>
+                        <input type="text" class="form-control rounded-2 py-2" id="answer" @bind="SecurityAnswer" />
+                    </div>
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-primary rounded-2 px-5 py-2" style="--bs-btn-bg:#1F4E8C;--bs-btn-border-color:#1F4E8C;--bs-btn-hover-bg:#163A69;--bs-btn-hover-border-color:#163A69;--bs-btn-active-bg:#163A69">Register</button>
+                    </div>
+                </div>
+            </form>
+            <p class="mt-4 mb-0"><a href="/">Already have an account? Login</a></p>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string? FullName { get; set; }
+
+    private string? Username { get; set; }
+
+    private string? Password { get; set; }
+
+    private string? ConfirmPassword { get; set; }
+
+    private string SecurityQuestion { get; set; } = "";
+
+    private string? SecurityAnswer { get; set; }
+}
