@@ -1,0 +1,117 @@
+.dashboard-page {
+    --dashboard-blue: #2f6fc4;
+    --dashboard-blue-deep: #2B4174;
+    --dashboard-yellow: #FFD45C;
+    --dashboard-salmon: #F4866E;
+    --dashboard-sky: #8ABEF2;
+    background-color: #eef4fc;
+    min-height: 100vh;
+}
+
+.dashboard-brand {
+    background-color: var(--dashboard-blue);
+}
+
+.dashboard-nav .nav-link {
+    color: #6c757d;
+}
+
+.dashboard-nav .nav-link.active {
+    color: var(--dashboard-blue);
+    border-bottom: .1875rem solid var(--dashboard-blue);
+    font-weight: 700;
+}
+
+.dashboard-page .btn-primary {
+    --bs-btn-bg: var(--dashboard-blue);
+    --bs-btn-border-color: var(--dashboard-blue);
+    --bs-btn-hover-bg: #2B4174;
+    --bs-btn-hover-border-color: #2B4174;
+    --bs-btn-active-bg: #2B4174;
+    --bs-btn-active-border-color: #2B4174;
+    --bs-btn-disabled-bg: var(--dashboard-blue);
+    --bs-btn-disabled-border-color: var(--dashboard-blue);
+}
+
+.dashboard-semester {
+    width: auto;
+}
+
+.dashboard-summary-tile {
+    min-height: 170px;
+}
+
+.dashboard-summary-well {
+    background-color: var(--dashboard-blue);
+    color: #fff;
+}
+
+.dashboard-summary-passing {
+    background-color: var(--dashboard-yellow);
+    color: var(--dashboard-blue-deep);
+}
+
+.dashboard-summary-support {
+    background-color: var(--dashboard-salmon);
+    color: var(--dashboard-blue-deep);
+}
+
+.dashboard-link {
+    color: var(--dashboard-blue);
+}
+
+.dashboard-user-avatar {
+    width: 36px;
+    height: 36px;
+    background-color: #cfe0f7;
+    color: var(--dashboard-blue-deep);
+}
+
+.dashboard-table {
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.dashboard-student-avatar {
+    width: 36px;
+    height: 36px;
+    background-color: #fff;
+    color: var(--dashboard-blue-deep);
+}
+
+.dashboard-mark-track {
+    width: 150px;
+    height: 34px;
+}
+
+.dashboard-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: .875rem;
+}
+
+.dashboard-count-support {
+    background-color: var(--dashboard-salmon);
+    color: var(--dashboard-blue-deep);
+}
+
+.dashboard-count-passing {
+    background-color: var(--dashboard-yellow);
+    color: var(--dashboard-blue-deep);
+}
+
+.dashboard-count-well {
+    background-color: var(--dashboard-blue);
+    color: #fff;
+}
+
+.dashboard-chart {
+    height: 150px;
+}
+
+.dashboard-bar {
+    width: 30px;
+}

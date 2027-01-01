@@ -1,0 +1,159 @@
+@page "/subjects"
+@layout EmptyLayout
+
+<div class="dashboard-page subjects-page">
+    <AppHeader ActiveNav="subjects" />
+
+    <main class="container-fluid px-4 py-4" style="max-width:1280px">
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+            <h1 class="h2 fw-bold mb-0 me-2">Subjects</h1>
+            <a href="/subject-form" class="btn btn-primary rounded-pill px-3 ms-auto">Add subject</a>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-lg-3">
+                <div class="bg-white rounded-4 p-3 h-100">
+                    <div class="d-flex justify-content-between gap-2">
+                        <div>
+                            <div class="fw-semibold lh-sm">Total subjects</div>
+                            <div class="display-6 fw-bold">12</div>
+                        </div>
+                        <svg width="100" height="92" viewBox="0 0 100 92" aria-hidden="true">
+                            <circle cx="50" cy="46" r="17" fill="#2f6fc4" />
+                            <circle cx="20" cy="34" r="11" fill="#8ABEF2" />
+                            <circle cx="78" cy="28" r="13" fill="#8ABEF2" />
+                            <circle cx="30" cy="68" r="13" fill="#FFD45C" />
+                            <circle cx="72" cy="68" r="11" fill="#2f6fc4" />
+                            <circle cx="48" cy="14" r="9" fill="#FFD45C" />
+                            <circle cx="90" cy="52" r="7" fill="#F4866E" />
+                            <circle cx="10" cy="56" r="6" fill="#F4866E" />
+                            <circle cx="52" cy="82" r="7" fill="#8ABEF2" />
+                            <circle cx="28" cy="14" r="6" fill="#2f6fc4" />
+                        </svg>
+                    </div>
+                    <div class="small text-secondary mt-2">3 credit hours each</div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <div class="bg-white rounded-4 p-3 h-100">
+                    <div class="d-flex justify-content-between gap-2">
+                        <div>
+                            <div class="fw-semibold lh-sm">Class average</div>
+                            <div class="display-6 fw-bold">68%</div>
+                        </div>
+                        <svg width="84" height="92" viewBox="0 0 84 92" aria-hidden="true">
+                            <path d="M20 8h44v24a22 22 0 0 1-44 0Z" fill="#2f6fc4" />
+                            <path d="M20 14H6c0 16 7 24 17 25M64 14h14c0 16-7 24-17 25" fill="none" stroke="#2f6fc4" stroke-width="6" />
+                            <path d="M38 52h8v18h-8Z" fill="#2B4174" />
+                            <path d="M24 70h36v14H24Z" fill="#2B4174" />
+                            <path d="M42 16l4 9 10 1-8 7 2 10-8-5-8 5 2-10-8-7 10-1Z" fill="#FFD45C" />
+                        </svg>
+                    </div>
+                    <div class="small text-secondary mt-2">Highest 96, lowest 22</div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="row g-0 h-100">
+                    <div class="col-4 d-flex flex-column justify-content-between p-3 rounded-start-4 dashboard-summary-tile dashboard-summary-well">
+                        <div class="display-6 fw-bold">5</div>
+                        <div class="lh-sm">
+                            <div class="fw-semibold">Strong</div>
+                            <div class="small">average 70% or more</div>
+                        </div>
+                    </div>
+                    <div class="col-4 d-flex flex-column justify-content-between p-3 dashboard-summary-tile dashboard-summary-passing">
+                        <div class="display-6 fw-bold">6</div>
+                        <div class="lh-sm">
+                            <div class="fw-semibold">Average</div>
+                            <div class="small">average 40% to 69%</div>
+                        </div>
+                    </div>
+                    <div class="col-4 d-flex flex-column justify-content-between p-3 rounded-end-4 dashboard-summary-tile dashboard-summary-support">
+                        <div class="display-6 fw-bold">1</div>
+                        <div class="lh-sm">
+                            <div class="fw-semibold">Weak</div>
+                            <div class="small">average below 40%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h2 class="h4 fw-bold mb-0">All subjects</h2>
+            <input type="search" class="subjects-search form-control rounded-pill border-0" placeholder="Search by code or name" aria-label="Search by code or name" />
+        </div>
+
+        <div class="bg-white rounded-4 p-3 mb-3">
+            <div class="table-responsive">
+                <table class="dashboard-table table table-borderless align-middle mb-0">
+                    <thead>
+                        <tr class="small text-secondary">
+                            <th>Code</th>
+                            <th>Subject name</th>
+                            <th>Credit hours</th>
+                            <th>Components</th>
+                            <th>Class average</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var subject in SubjectRows)
+                        {
+                            <tr class="@subject.RowClass">
+                                <td class="rounded-start-3">@subject.Code</td>
+                                <td class="fw-semibold">@subject.Name</td>
+                                <td>3</td>
+                                <td>4</td>
+                                <td>
+                                    <div class="dashboard-mark-track bg-white rounded-2 position-relative">
+                                        <div class="rounded-2 h-100 @subject.FillClass" style="width:@(subject.Average)%"></div>
+                                        <span class="position-absolute top-50 start-50 translate-middle fw-bold">@subject.Average%</span>
+                                    </div>
+                                </td>
+                                <td class="text-nowrap rounded-end-3">
+                                    <a href="/subject-form" class="dashboard-link me-3">Edit</a>
+                                    <a href="#" class="subjects-remove-link">Remove</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="text-secondary">Showing 1–6 of 12</span>
+            <ul class="subjects-pagination pagination mb-0">
+                <li class="page-item">
+                    <a class="page-link" href="#">‹</a>
+                </li>
+                <li class="page-item active">
+                    <a class="page-link" href="#">1</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">2</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">›</a>
+                </li>
+            </ul>
+        </div>
+    </main>
+</div>
+
+@code {
+    private sealed record SubjectRow(string Code, string Name, int Average, string RowClass, string FillClass);
+
+    private readonly SubjectRow[] SubjectRows =
+    [
+        new("CS101", "Programming", 72, "subjects-row-strong", "subjects-fill-strong"),
+        new("CS102", "Database", 64, "subjects-row-average", "subjects-fill-average"),
+        new("CS103", "Networking", 56, "subjects-row-average", "subjects-fill-average"),
+        new("CS104", "Web Design", 81, "subjects-row-strong", "subjects-fill-strong"),
+        new("CS105", "Software Engineering", 69, "subjects-row-average", "subjects-fill-average"),
+        new("CS106", "Operating Systems", 38, "subjects-row-weak", "subjects-fill-weak")
+    ];
+}

@@ -1,0 +1,45 @@
+.subjects-search {
+    width: 260px;
+}
+
+.subjects-row-strong {
+    --bs-table-bg: #e3eefc;
+}
+
+.subjects-row-average {
+    --bs-table-bg: #fff6da;
+}
+
+.subjects-row-weak {
+    --bs-table-bg: #fdeae6;
+}
+
+.subjects-fill-strong {
+    background-color: #8ABEF2;
+}
+
+.subjects-fill-average {
+    background-color: #FFD45C;
+}
+
+.subjects-fill-weak {
+    background-color: #F4866E;
+}
+
+.subjects-remove-link {
+    color: #b4232f;
+}
+
+.subjects-pagination {
+    --bs-pagination-active-bg: #2f6fc4;
+    --bs-pagination-active-border-color: #2f6fc4;
+    --bs-pagination-color: #2f6fc4;
+}
+
+.subjects-components-table {
+    min-width: 640px;
+}
+
+.subjects-weightage-total {
+    background-color: #e3eefc;
+}
