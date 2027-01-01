@@ -1,0 +1,133 @@
+@page "/subject-form"
+@layout EmptyLayout
+
+<div class="dashboard-page subjects-page">
+    <AppHeader ActiveNav="subjects" />
+
+    <main class="container-fluid px-4 py-4" style="max-width:1280px">
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+            <h1 class="h2 fw-bold mb-0 me-2">Add / Edit Subject</h1>
+            <a href="/subjects" class="btn btn-light bg-white rounded-pill px-3 ms-auto">Back to subjects</a>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h2 class="h4 fw-bold mb-0">Subject details</h2>
+        </div>
+
+        <form>
+            <div class="bg-white rounded-4 p-4 mb-4">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label for="code" class="form-label fw-semibold">Subject code</label>
+                        <input class="form-control py-2" id="code" />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="name" class="form-label fw-semibold">Subject name</label>
+                        <input class="form-control py-2" id="name" />
+                    </div>
+                    <div class="col-md-3">
+                        <label for="credits" class="form-label fw-semibold">Credit hours</label>
+                        <input type="number" min="1" class="form-control py-2" id="credits" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <h2 class="h4 fw-bold mb-0">Assessment components</h2>
+                <button type="button" class="btn btn-light bg-white rounded-pill px-3">Add component</button>
+            </div>
+
+            <div class="bg-white rounded-4 p-3">
+                <div class="table-responsive">
+                    <table class="subjects-components-table table table-borderless align-middle mb-0">
+                        <thead>
+                            <tr class="small text-secondary">
+                                <th style="width:36%">Component name</th>
+                                <th>Maximum marks</th>
+                                <th>Pass marks</th>
+                                <th>Weightage (%)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input class="form-control py-2" value="Coursework" aria-label="Component name" />
+                                </td>
+                                <td>
+                                    <input type="number" min="0" class="form-control py-2" value="100" aria-label="Maximum marks" />
+                                </td>
+                                <td>
+                                    <input type="number" min="0" class="form-control py-2" value="40" aria-label="Pass marks" />
+                                </td>
+                                <td>
+                                    <input type="number" min="0" class="form-control py-2" value="20" aria-label="Weightage percent" />
+                                </td>
+                                <td>
+                                    <a href="#" class="subjects-remove-link">Remove</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-control py-2" value="Practical exam" aria-label="Component name" />
+                                </td>
+                                <td>
+                                    <input type="number" min="0" class="form-control py-2" value="50" aria-label="Maximum marks" />
+                                </td>
+                                <td>
+                                    <input type="number" min="0" class="form-control py-2" value="20" aria-label="Pass marks" />
+                                </td>
+                                <td>
+                                    <input type="number" min="0" class="form-control py-2" value="20" aria-label="Weightage percent" />
+                                </td>
+                                <td>
+                                    <a href="#" class="subjects-remove-link">Remove</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-control py-2" value="Group coursework" aria-label="Component name" />
+                                </td>
+                                <td>
+                                    <input type="number" min="0" class="form-control py-2" value="50" aria-label="Maximum marks" />
+                                </td>
+                                <td>
+                                    <input type="number" min="0" class="form-control py-2" value="20" aria-label="Pass marks" />
+                                </td>
+                                <td>
+                                    <input type="number" min="0" class="form-control py-2" value="10" aria-label="Weightage percent" />
+                                </td>
+                                <td>
+                                    <a href="#" class="subjects-remove-link">Remove</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-control py-2" value="Unseen exam" aria-label="Component name" />
+                                </td>
+                                <td>
+                                    <input type="number" min="0" class="form-control py-2" value="100" aria-label="Maximum marks" />
+                                </td>
+                                <td>
+                                    <input type="number" min="0" class="form-control py-2" value="40" aria-label="Pass marks" />
+                                </td>
+                                <td>
+                                    <input type="number" min="0" class="form-control py-2" value="50" aria-label="Weightage percent" />
+                                </td>
+                                <td>
+                                    <a href="#" class="subjects-remove-link">Remove</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="subjects-weightage-total rounded-3 p-3 mt-2 fw-semibold">Total weightage: 100% (must equal 100% to save)</div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="button" class="btn btn-primary rounded-pill px-5">Save</button>
+                <a href="/subjects" class="btn btn-light bg-white rounded-pill px-4">Cancel</a>
+            </div>
+        </form>
+    </main>
+</div>

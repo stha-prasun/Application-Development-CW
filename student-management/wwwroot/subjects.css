@@ -35,3 +35,11 @@
     --bs-pagination-active-border-color: #2f6fc4;
     --bs-pagination-color: #2f6fc4;
 }
+
+.subjects-components-table {
+    min-width: 640px;
+}
+
+.subjects-weightage-total {
+    background-color: #e3eefc;
+}
